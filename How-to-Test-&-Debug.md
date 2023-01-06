@@ -40,3 +40,19 @@ logger:
     custom_components.alarmdotcom: debug
     pyalarmdotcomajax: debug
 ```
+
+# Install the ADC command line tool
+
+1. Install [Python >= 3.9](https://www.python.org/downloads/).
+2. Install [pyalarmdotcomajax](https://github.com/pyalarmdotcom/pyalarmdotcomajax) via pip: `pip install pyalarmdotcomajax`. (If you're being asked to install a specific version (e.g.: `v2.0.5b0`), use the format `pip install pyalarmdotcomajax==0.2.5b0`.)
+3. You can now use ADC in the command line. Below are useful commands:
+
+|Name|Command|Description|
+|----|----|----|
+|Basic|`adc -u "YOUR_USERNAME" -p "YOUR_PASSWORD" get`|Shows human-readable device statuses.|
+|Raw JSON|`adc -v -u "YOUR_USERNAME" -p "YOUR_PASSWORD" get`|Same as above, but returns the server's raw responses broken out by device type.|
+|Code Flow Debugging|`adc -d -u "YOUR_USERNAME" -p "YOUR_PASSWORD" get`|Shows debug message from pyalarmdotcomajax. Useful for determining where in the connection process a feature is breaking.|
+|Help - General|`adc -h`||
+|Help - `get` Command|`adc get -h`|The `get` command retrieve device states.|
+|Help - `set` Command|`adc set -h`|The `set` command changes device settings. It currently only works for Skybell HD doorbells.|
+|Turn off Skybell HD's indoor chime|`adc -u "YOUR_USERNAME" -p "YOUR_PASSWORD" set -i 634798620-3745 -s indoor-chime-on -k False`|Assumes Skybell HD's Alarm.com ID is `634798620-3745`. See the [pyalarmdotcomajax README](https://github.com/pyalarmdotcom/pyalarmdotcomajax#device-support-configuration) for more `set` commands.|
