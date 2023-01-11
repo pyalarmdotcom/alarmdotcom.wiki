@@ -31,8 +31,7 @@ Below are instructions for performing various testing and debugging actions to h
 
 # Enable code debugging
 
-Adding the following to Home Assistant's `configuration.yaml` file, then reboot:
-
+1. Adding the following to Home Assistant's `configuration.yaml` file:
 ```yaml
 logger:
   default: warn
@@ -40,6 +39,12 @@ logger:
     custom_components.alarmdotcom: debug
     pyalarmdotcomajax: debug
 ```
+2. Restart Home Assistant
+3. Perform the Alarm.com action that needs debugging.
+4. Review the logs by going to <a href="https://my.home-assistant.io/redirect/logs/" target="_blank">Settings > System > Logs</a>.
+5. Once on the logging page, click on the "Load Full Logs" button at the bottom of the page.
+6. Use `Ctrl+F` to use your browser's search function to find the relevant entries.
+7. When done, turn off debugging mode by removing the lines you added to `configuration.yaml` and restarting Home Assistant.
 
 # Install the ADC command line tool
 
