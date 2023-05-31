@@ -58,6 +58,7 @@ logger:
 |----|----|----|
 |Basic|`adc -u "YOUR_USERNAME" -p "YOUR_PASSWORD" get`|Shows human-readable device statuses.|
 |Raw JSON|`adc -v -u "YOUR_USERNAME" -p "YOUR_PASSWORD" get`|Same as above, but returns the server's raw responses broken out by device type.|
+|Stream Live Events|`adc -u "YOUR_USERNAME" -p "YOUR_PASSWORD" stream`|Stream alarm events as they happen.|
 |Code Flow Debugging|`adc -d -u "YOUR_USERNAME" -p "YOUR_PASSWORD" get`|Shows debug message from pyalarmdotcomajax. Useful for determining where in the connection process a feature is breaking.|
 |Help - General|`adc -h`||
 |Help - `get` Command|`adc get -h`|The `get` command retrieve device states.|
