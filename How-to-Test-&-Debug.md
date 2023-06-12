@@ -64,3 +64,24 @@ logger:
 |Help - `get` Command|`adc get -h`|The `get` command retrieve device states.|
 |Help - `set` Command|`adc set -h`|The `set` command changes device settings. It currently only works for Skybell HD doorbells.|
 |Turn off Skybell HD's indoor chime|`adc -u "YOUR_USERNAME" -p "YOUR_PASSWORD" set -i 634798620-3745 -s indoor-chime-on -k False`|Assumes Skybell HD's Alarm.com ID is `634798620-3745`. See the [pyalarmdotcomajax README](https://github.com/pyalarmdotcom/pyalarmdotcomajax#device-support-configuration) for more `set` commands.|
+
+# Capturing POST data in Chrome
+
+1. In Chrome, go to the page where you're being asked to perform an action.
+2. Press Ctrl+Shift+J (Windows/Linux) or Cmd+Option+J (Mac) to open the DevTools console.
+3. Click on the "Network" tab:
+
+	> <img width="50%" src="https://github.com/pyalarmdotcom/alarmdotcom/assets/466460/c7a3212a-a21f-4c12-b10e-e74a4587bb5b"/>
+
+4. Make sure that "Preserve Log" is checked:
+
+	> <img width="50%" src="https://github.com/pyalarmdotcom/alarmdotcom/assets/466460/a7cb39d1-6616-4684-8219-e834720fb444"/>
+
+5. Do the action that you're being ask to perform (e.g.: save device settings). You'll see new entries appear in the bottom left pane of the Network tab.
+6. Find the entry with the data from your request and click on it. This should be one of the first entries to appear after you took the action in the last step. You can use the "name" field in the bottom left pane and the Payload tab in the bottom right pane to confirm that you've found the request. The Payload tab should show some of the settings / form data that you submitted.
+7. In the Payload tab, right click on the row immediately below "Request Payload", then click "Copy Object":
+
+	> <img width="50%" src="https://github.com/pyalarmdotcom/alarmdotcom/assets/466460/4ae9dd28-4ff6-4106-a9bc-035fdb4e3d83"/>
+
+8. Paste what you've copied back into the GitHub post.
+
