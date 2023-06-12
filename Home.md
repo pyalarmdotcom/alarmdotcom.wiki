@@ -1,1 +1,1 @@
-Welcome to the alarmdotcom wiki!
+Instructions for testing and debugging are [here](https://github.com/pyalarmdotcom/alarmdotcom/wiki/How-to-Test-&-Debug).
