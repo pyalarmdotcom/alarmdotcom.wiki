@@ -50,7 +50,7 @@ logger:
 
 **WARNING:** _The `adc` command line tool dumps information about your Alarm.com devices. This may leak sensitive information such as your location, your name, or names of your family members (i.e.: if your devices have names like "Noah's Bedroom Right Window"). When posting, be sure you manually remove any information that you don't want to share publicly._
 
-1. Install [Python >= 3.10](https://www.python.org/downloads/).
+1. Install [Python >= 3.11](https://www.python.org/downloads/).
 2. Install [pyalarmdotcomajax](https://github.com/pyalarmdotcom/pyalarmdotcomajax) via pip: `pip install pyalarmdotcomajax`. (If you're being asked to install a specific version (e.g.: `v0.5.0-beta`), use the format `pip install pyalarmdotcomajax==0.5.0-beta`.)
 3. You can now use ADC in the command line. Below are useful commands:
 
