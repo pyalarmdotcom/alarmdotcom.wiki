@@ -62,15 +62,15 @@ logger:
 
 |Command Template Name|Command|Description|
 |----|----|----|
-|Basic|`adc -u "YOUR_USERNAME" -p "YOUR_PASSWORD" get`|Shows human-readable device statuses.|
-|Raw JSON|`adc -v -u "YOUR_USERNAME" -p "YOUR_PASSWORD" get`|Same as above, but returns the server's raw responses broken out by device type.|
-|Stream Live Events|`adc -u "YOUR_USERNAME" -p "YOUR_PASSWORD" stream`|Stream alarm events as they happen.|
-|Unsupported Devices|`adc -v -u "YOUR_USERNAME" -p "YOUR_PASSWORD" get -x`|Shows raw data for all devices on you system, including devices not supported by this integration.|
-|Code Flow Debugging|`adc -d -u "YOUR_USERNAME" -p "YOUR_PASSWORD" get`|Shows debug message from pyalarmdotcomajax. Useful for determining where in the connection process a feature is breaking.|
-|Help - General|`adc -h`||
-|Help - `get` Command|`adc get -h`|The `get` command retrieve device states.|
-|Help - `set` Command|`adc set -h`|The `set` command changes device settings. It currently only works for Skybell HD doorbells.|
-|Turn off Skybell HD's indoor chime|`adc -u "YOUR_USERNAME" -p "YOUR_PASSWORD" set -i 634798620-3745 -s indoor-chime-on -k False`|Assumes Skybell HD's Alarm.com ID is `634798620-3745`. See the [pyalarmdotcomajax README](https://github.com/pyalarmdotcom/pyalarmdotcomajax#device-support-configuration) for more `set` commands.|
+|Basic|`adc get -u "YOUR_USERNAME" -p "YOUR_PASSWORD"`|Shows human-readable device statuses.|
+|Raw JSON|`adc get --json -u "YOUR_USERNAME" -p "YOUR_PASSWORD"`|Same as above, but returns the server's raw responses broken out by device type.|
+|Stream Live Events|`adc stream -u "YOUR_USERNAME" -p "YOUR_PASSWORD"`|Stream alarm events as they happen.|
+|Unsupported Devices|`adc get --include-unsupported -u "YOUR_USERNAME" -p "YOUR_PASSWORD"`|Shows raw data for all devices on you system, including devices not supported by this integration.|
+|Code Flow Debugging|`adc get --debug -u "YOUR_USERNAME" -p "YOUR_PASSWORD"`|Shows debug message from pyalarmdotcomajax. Useful for determining where in the connection process a feature is breaking.|
+|Help - General|`adc --help`||
+|Help - `get` Command|`adc get --help`|The `get` command retrieve device states.|
+|Help - `action` Command|`adc action --help`|The `action` command changes device settings.|
+|Help - `stream` Command|`adc stream --help`|The `stream` command changes device settings.|
 
 # Capturing POST data in Chrome
 
